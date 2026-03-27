@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tennis Club de Miramas — Officiel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,300;0,600;1,300&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0d1b3e;
+  --navy-deep:#071022;
+  --navy-mid:#152550;
+  --blue-acc:#1e3a7a;
+  --gold:#f0c040;
+  --gold-pale:#fde99a;
+  --white:#ffffff;
+  --grey:#8a9bc0;
+  --font-d:'Bebas Neue',sans-serif;
+  --font-s:'Cormorant Garamond',serif;
+  --font-b:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth}
+body{background:var(--navy-deep);color:var(--white);font-family:var(--font-b);overflow-x:hidden}
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--navy-deep)}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:2px}
+
+/* NOISE */
+.noise{position:fixed;inset:0;pointer-events:none;z-index:9997;opacity:.025;
+background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+background-size:200px 200px}
+
+/* LOADER */
+#loader{position:fixed;inset:0;background:var(--navy-deep);display:flex;align-items:center;justify-content:center;z-index:9999;transition:opacity .7s ease .2s,visibility .7s ease .2s}
+#loader.gone{opacity:0;visibility:hidden}
+.ld-wrap{display:flex;flex-direction:column;align-items:center;gap:24px}
+.ld-ring{width:88px;height:88px;border-radius:50%;border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2.2rem;animation:spin 1.5s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ld-txt{font-family:var(--font-d);font-size:1rem;letter-spacing:6px;color:var(--grey);animation:pulse 1.5s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:.3}50%{opacity:1}}
+.ld-bar{width:180px;height:2px;background:rgba(255,255,255,.08);border-radius:1px;overflow:hidden;margin-top:4px}
+.ld-bar-fill{height:100%;background:var(--gold);border-radius:1px;animation:bar 1.8s ease forwards}
+@keyframes bar{from{width:0}to{width:100%}}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;display:flex;align-items:center;justify-content:space-between;padding:20px 52px;transition:all .4s ease}
+nav.sticky{background:rgba(7,16,34,.93);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:14px 52px;border-bottom:1px solid rgba(240,192,64,.1)}
+.nav-logo{display:flex;align-items:center;gap:14px;text-decoration:none}
+.nav-logo img{width:48px;height:48px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);transition:transform .3s}
+.nav-logo:hover img{transform:rotate(12deg) scale(1.05)}
+.nav-logo-txt{display:flex;flex-direction:column;line-height:1.1}
+.nav-logo-txt b{font-family:var(--font-d);font-size:1.05rem;letter-spacing:3px;color:var(--white)}
+.nav-logo-txt small{font-family:var(--font-d);font-size:.72rem;letter-spacing:5px;color:var(--gold)}
+.nav-links{display:flex;align-items:center;gap:36px;list-style:none}
+.nav-links a{font-size:.78rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--grey);text-decoration:none;position:relative;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;right:0;height:1px;background:var(--gold);transform:scaleX(0);transition:transform .3s}
+.nav-links a:hover{color:var(--white)}
+.nav-links a:hover::after{transform:scaleX(1)}
+.btn-nav{background:var(--gold)!important;color:var(--navy-deep)!important;padding:9px 22px!important;border-radius:2px;font-weight:500!important;transition:background .3s,transform .3s!important}
+.btn-nav:hover{background:var(--gold-pale)!important;transform:translateY(-2px)!important}
+.btn-nav::after{display:none!important}
+.burger{display:none;flex-direction:column;gap:5px;cursor:pointer}
+.burger span{width:24px;height:2px;background:var(--white);border-radius:1px;transition:all .3s}
+.mob-menu{display:none;position:fixed;inset:0;background:var(--navy-deep);z-index:998;flex-direction:column;align-items:center;justify-content:center;gap:36px}
+.mob-menu.open{display:flex}
+.mob-menu a{font-family:var(--font-d);font-size:2.5rem;letter-spacing:4px;color:var(--white);text-decoration:none;transition:color .2s}
+.mob-menu a:hover{color:var(--gold)}
+.mob-close{position:absolute;top:26px;right:32px;font-size:2rem;color:var(--grey);cursor:pointer;background:none;border:none}
+
+/* HERO */
+#hero{position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 60% at 65% 50%,rgba(30,58,122,.55) 0%,transparent 70%),linear-gradient(155deg,var(--navy-deep) 0%,var(--navy-mid) 55%,var(--navy-deep) 100%)}
+.hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(240,192,64,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(240,192,64,.04) 1px,transparent 1px);background-size:64px 64px}
+.court-bg{position:absolute;inset:0;opacity:.055}
+.court-bg svg{width:100%;height:100%}
+#balls{position:absolute;inset:0;pointer-events:none}
+.ball{position:absolute;border-radius:50%;background:var(--gold);box-shadow:0 0 16px var(--gold);animation:fb linear infinite;opacity:0}
+@keyframes fb{0%{transform:translateY(110vh) rotate(0deg);opacity:0}5%{opacity:.65}95%{opacity:.35}100%{transform:translateY(-15vh) rotate(720deg);opacity:0}}
+.hero-cnt{position:relative;z-index:2;text-align:center;padding:0 24px;max-width:960px}
+.hero-logo{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid var(--gold);box-shadow:0 0 70px rgba(240,192,64,.35),0 0 140px rgba(240,192,64,.12);margin:0 auto 28px;display:block;animation:fadeUp .8s ease .5s both;transition:transform .5s}
+.hero-logo:hover{transform:scale(1.06) rotate(6deg)}
+.hero-badge{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(240,192,64,.3);padding:7px 20px;border-radius:40px;font-size:.7rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:28px;animation:fadeUp .8s ease .8s both}
+.hero-badge::before,.hero-badge::after{content:'◆';font-size:.4rem}
+.hero-eye{font-family:var(--font-d);font-size:clamp(.9rem,2vw,1.1rem);letter-spacing:8px;color:var(--gold);margin-bottom:14px;animation:fadeUp .8s ease 1s both}
+.hero-h1{font-family:var(--font-d);font-size:clamp(4rem,11vw,10rem);line-height:.88;letter-spacing:2px;color:var(--white);animation:fadeUp .8s ease 1.1s both}
+.hero-h1 em{color:var(--gold);font-style:normal;display:block}
+.hero-sub{font-family:var(--font-s);font-size:clamp(1rem,2vw,1.3rem);font-weight:300;font-style:italic;color:var(--grey);margin:22px 0 44px;line-height:1.75;animation:fadeUp .8s ease 1.3s both}
+.hero-btns{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;animation:fadeUp .8s ease 1.5s both}
+.btn-p{display:inline-flex;align-items:center;gap:10px;background:var(--gold);color:var(--navy-deep);padding:16px 36px;border-radius:2px;font-family:var(--font-b);font-size:.82rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.btn-p::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transition:left .4s}
+.btn-p:hover::before{left:100%}
+.btn-p:hover{transform:translateY(-3px);box-shadow:0 14px 44px rgba(240,192,64,.45)}
+.btn-o{display:inline-flex;align-items:center;gap:10px;background:transparent;color:var(--white);padding:15px 34px;border-radius:2px;font-family:var(--font-b);font-size:.82rem;font-weight:400;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border:1px solid rgba(255,255,255,.2);cursor:pointer;transition:border-color .3s,color .3s,transform .3s}
+.btn-o:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-3px)}
+.hero-scroll{position:absolute;bottom:36px;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;animation:fadeUp .8s ease 2s both}
+.hero-scroll span{font-size:.62rem;letter-spacing:3px;color:var(--grey);text-transform:uppercase}
+.scroll-ln{width:1px;height:48px;background:linear-gradient(to bottom,var(--gold),transparent);animation:sdrop 2.2s ease infinite}
+@keyframes sdrop{0%{transform:scaleY(0);transform-origin:top;opacity:0}40%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1) translateY(18px);opacity:0}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+
+/* STATS */
+.stats{background:var(--navy-mid);border-top:1px solid rgba(240,192,64,.12);border-bottom:1px solid rgba(240,192,64,.12);padding:36px 0}
+.stats-in{max-width:1200px;margin:0 auto;padding:0 52px;display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{text-align:center;border-right:1px solid rgba(255,255,255,.06);padding:12px 0}
+.stat:last-child{border-right:none}
+.stat-n{font-family:var(--font-d);font-size:3.2rem;line-height:1;color:var(--gold)}
+.stat-l{font-size:.68rem;letter-spacing:2.5px;color:var(--grey);text-transform:uppercase;margin-top:6px}
+
+/* SECTIONS */
+section{padding:120px 0}
+.si{max-width:1200px;margin:0 auto;padding:0 52px}
+.stag{display:inline-flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+.stag::before{content:'';width:28px;height:1px;background:var(--gold)}
+.sh{font-family:var(--font-d);font-size:clamp(2.8rem,6vw,5.5rem);line-height:.93;letter-spacing:1px;color:var(--white);margin-bottom:22px}
+.ss{font-family:var(--font-s);font-size:1.12rem;font-style:italic;font-weight:300;color:var(--grey);line-height:1.85;max-width:540px}
+.reveal{opacity:0;transform:translateY(38px);transition:opacity .7s ease,transform .7s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}
+
+/* ABOUT */
+#about{background:var(--navy-deep)}
+.about-g{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center}
+.court-vis{width:100%;aspect-ratio:4/3;background:linear-gradient(135deg,var(--navy-mid) 0%,var(--blue-acc) 100%);border-radius:3px;border:1px solid rgba(240,192,64,.15);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.court-vis svg{width:85%;height:85%}
+.ab-badge{position:absolute;bottom:-18px;right:-18px;width:110px;height:110px;background:var(--gold);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 20px 60px rgba(240,192,64,.4);z-index:2}
+.ab-badge b{font-family:var(--font-d);font-size:2rem;color:var(--navy-deep);line-height:1}
+.ab-badge small{font-size:.58rem;letter-spacing:1.5px;color:var(--navy-mid);text-transform:uppercase;text-align:center;font-family:var(--font-b);font-weight:500}
+.about-txt p{font-size:.92rem;line-height:1.95;color:rgba(255,255,255,.68);margin-bottom:18px}
+.af-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:38px}
+.af{display:flex;align-items:flex-start;gap:12px;padding:15px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:3px;transition:border-color .3s,background .3s}
+.af:hover{border-color:rgba(240,192,64,.28);background:rgba(240,192,64,.04)}
+.af-ico{width:36px;height:36px;flex-shrink:0;background:rgba(240,192,64,.1);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.95rem}
+.af b{display:block;font-size:.8rem;font-weight:500;color:var(--white);margin-bottom:3px}
+.af span{font-size:.72rem;color:var(--grey)}
+
+/* INSTALLATIONS */
+#inst{background:linear-gradient(180deg,var(--navy-deep) 0%,var(--navy-mid) 50%,var(--navy-deep) 100%);position:relative}
+#inst::before{content:'COURTS';position:absolute;top:50px;right:40px;font-family:var(--font-d);font-size:8vw;color:rgba(255,255,255,.018);pointer-events:none}
+.inst-hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px}
+.inst-hdr .ss{max-width:300px;text-align:right}
+.inst-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.ic{position:relative;overflow:hidden;border-radius:3px;background:var(--navy-mid);border:1px solid rgba(255,255,255,.07);cursor:pointer;transition:transform .4s,box-shadow .4s,border-color .4s}
+.ic:first-child{grid-row:span 2}
+.ic:hover{transform:translateY(-6px);box-shadow:0 24px 64px rgba(0,0,0,.5);border-color:rgba(240,192,64,.22)}
+.ic-bg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--blue-acc) 0%,var(--navy-deep) 100%);transition:transform .6s;font-size:4.5rem}
+.ic:hover .ic-bg{transform:scale(1.06)}
+.ic-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(7,16,34,.97) 0%,rgba(7,16,34,.25) 55%,transparent 100%)}
+.ic-body{position:absolute;bottom:0;left:0;right:0;padding:26px}
+.ic-tag{display:inline-block;font-size:.58rem;letter-spacing:2px;text-transform:uppercase;color:var(--gold);border:1px solid rgba(240,192,64,.4);padding:4px 10px;border-radius:2px;margin-bottom:8px}
+.ic-name{font-family:var(--font-d);font-size:1.7rem;letter-spacing:.5px;color:var(--white);line-height:1;margin-bottom:7px}
+.ic:first-child .ic-name{font-size:2.5rem}
+.ic-desc{font-size:.76rem;color:var(--grey);line-height:1.65}
+.ic{aspect-ratio:3/4}
+.ic:first-child{aspect-ratio:auto}
+
+/* PARALLAX QUOTE */
+.pq{padding:140px 0;position:relative;overflow:hidden;background:var(--navy-deep);text-align:center}
+.pq-bg{position:absolute;inset:-60px;background:radial-gradient(ellipse 80% 60% at 50% 50%,rgba(30,58,122,.55) 0%,transparent 70%),var(--navy-deep);will-change:transform}
+.pq-mark{font-family:var(--font-s);font-size:7rem;line-height:.7;color:rgba(240,192,64,.1);position:relative;z-index:1}
+.pq-line{font-family:var(--font-s);font-size:clamp(1.5rem,4vw,2.8rem);font-style:italic;font-weight:300;color:var(--white);line-height:1.45;position:relative;z-index:1;max-width:820px;margin:0 auto;padding:0 52px}
+.pq-line em{color:var(--gold);font-style:normal}
+.pq-auth{position:relative;z-index:1;font-size:.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--grey);margin-top:28px}
+
+/* EQUIPES */
+#equipes{background:var(--navy-deep)}
+.teams-g{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:58px}
+.tc{background:var(--navy-mid);border:1px solid rgba(255,255,255,.07);border-radius:3px;overflow:hidden;position:relative;transition:transform .4s,border-color .4s}
+.tc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.tc:hover::before{transform:scaleX(1)}
+.tc:hover{transform:translateY(-6px);border-color:rgba(240,192,64,.2)}
+.tc-hdr{padding:32px 26px 24px;display:flex;align-items:center;gap:18px}
+.tc-ico{width:62px;height:62px;border-radius:50%;background:rgba(240,192,64,.1);border:1px solid rgba(240,192,64,.22);display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex-shrink:0}
+.tc-name{font-family:var(--font-d);font-size:1.55rem;letter-spacing:1px;color:var(--white)}
+.tc-age{font-size:.7rem;letter-spacing:2px;color:var(--gold);text-transform:uppercase}
+.tc-body{padding:0 26px 24px}
+.tc-body p{font-size:.81rem;line-height:1.85;color:rgba(255,255,255,.6);margin-bottom:18px}
+.tc-stats{display:flex;gap:20px}
+.ts-n{font-family:var(--font-d);font-size:1.8rem;color:var(--gold);line-height:1}
+.ts-l{font-size:.62rem;letter-spacing:2px;color:var(--grey);text-transform:uppercase}
+.tc-foot{padding:14px 26px;border-top:1px solid rgba(255,255,255,.06);display:flex;align-items:center;justify-content:space-between}
+.tc-foot span:first-child{font-size:.7rem;letter-spacing:1.5px;color:var(--grey);text-transform:uppercase}
+.tc-foot .arr{color:var(--gold)}
+
+/* ACTUALITES */
+#actu{background:linear-gradient(180deg,var(--navy-deep) 0%,var(--navy-mid) 100%)}
+.news-lay{display:grid;grid-template-columns:2fr 1fr;gap:28px;margin-top:58px}
+.news-main{background:var(--navy-mid);border:1px solid rgba(255,255,255,.07);border-radius:3px;overflow:hidden;cursor:pointer;transition:transform .4s,border-color .4s}
+.news-main:hover{transform:translateY(-4px);border-color:rgba(240,192,64,.2)}
+.nm-img{width:100%;aspect-ratio:16/9;background:linear-gradient(135deg,var(--blue-acc) 0%,var(--navy-deep) 100%);display:flex;align-items:center;justify-content:center;font-size:4rem;position:relative}
+.nm-img::after{content:'';position:absolute;inset:0;background:linear-gradient(to right,var(--navy-deep) 0%,transparent 45%)}
+.nm-body{padding:30px}
+.n-cat{font-size:.63rem;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.nm-title{font-family:var(--font-d);font-size:1.85rem;letter-spacing:.5px;color:var(--white);margin-bottom:10px;line-height:1.1}
+.nm-ex{font-size:.83rem;line-height:1.82;color:rgba(255,255,255,.6);margin-bottom:18px}
+.n-meta{font-size:.7rem;color:var(--grey);letter-spacing:.5px}
+.news-side{display:flex;flex-direction:column;gap:16px}
+.ns{background:var(--navy-mid);border:1px solid rgba(255,255,255,.07);border-radius:3px;overflow:hidden;cursor:pointer;display:flex;align-items:stretch;transition:border-color .3s,transform .3s}
+.ns:hover{border-color:rgba(240,192,64,.2);transform:translateX(4px)}
+.ns-img{width:78px;flex-shrink:0;background:linear-gradient(135deg,var(--blue-acc) 0%,var(--navy-deep) 100%);display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.ns-body{padding:13px 15px;flex:1}
+.ns-title{font-size:.8rem;font-weight:500;color:var(--white);line-height:1.42;margin-bottom:6px}
+.ns-date{font-size:.66rem;color:var(--grey)}
+
+/* CONTACT */
+#contact{background:var(--navy-deep)}
+.contact-g{display:grid;grid-template-columns:1fr 1fr;gap:80px;margin-top:58px;align-items:start}
+.ci h3{font-family:var(--font-d);font-size:2rem;color:var(--white);margin-bottom:10px}
+.ci p{font-size:.88rem;line-height:1.9;color:rgba(255,255,255,.6);margin-bottom:34px}
+.cd{display:flex;flex-direction:column;gap:16px}
+.cdit{display:flex;align-items:center;gap:15px;padding:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:3px;transition:border-color .3s}
+.cdit:hover{border-color:rgba(240,192,64,.25)}
+.cdit-ico{width:40px;height:40px;border-radius:50%;background:rgba(240,192,64,.1);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.cdit b{display:block;font-size:.78rem;color:var(--white);margin-bottom:3px}
+.cdit span{font-size:.78rem;color:var(--grey)}
+.cf{display:flex;flex-direction:column;gap:18px}
+.f-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fg{display:flex;flex-direction:column;gap:7px}
+.fg label{font-size:.7rem;letter-spacing:2px;text-transform:uppercase;color:var(--grey)}
+.fg input,.fg select,.fg textarea{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:2px;padding:13px 16px;color:var(--white);font-family:var(--font-b);font-size:.86rem;outline:none;transition:border-color .3s,background .3s;width:100%}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--gold);background:rgba(240,192,64,.04)}
+.fg textarea{resize:vertical;min-height:128px}
+.fg select option{background:var(--navy-deep)}
+.f-submit{background:var(--gold);color:var(--navy-deep);padding:16px 38px;font-family:var(--font-b);font-size:.82rem;font-weight:500;letter-spacing:2px;text-transform:uppercase;border:none;border-radius:2px;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;align-self:flex-start}
+.f-submit::before{content:'';position:absolute;top:0;left:-100%;width:100%;height:100%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.25),transparent);transition:left .4s}
+.f-submit:hover::before{left:100%}
+.f-submit:hover{transform:translateY(-2px);box-shadow:0 12px 40px rgba(240,192,64,.42)}
+
+/* MAP */
+.map-b{height:280px;position:relative;overflow:hidden;background:var(--navy-mid)}
+.map-b::before{content:'';position:absolute;inset:0;background-image:linear-gradient(rgba(240,192,64,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(240,192,64,.05) 1px,transparent 1px);background-size:40px 40px}
+.map-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px}
+.map-ico{font-size:2.2rem}
+.map-txt{font-family:var(--font-d);font-size:1.1rem;letter-spacing:6px;color:var(--grey)}
+.map-in a{font-size:.72rem;padding:9px 22px;border:1px solid rgba(255,255,255,.18);color:var(--white);text-decoration:none;border-radius:2px;letter-spacing:2px;text-transform:uppercase;transition:border-color .3s,color .3s;margin-top:6px}
+.map-in a:hover{border-color:var(--gold);color:var(--gold)}
+
+/* FOOTER */
+footer{background:var(--navy-deep);border-top:1px solid rgba(255,255,255,.06);padding:60px 0 28px}
+.fi{max-width:1200px;margin:0 auto;padding:0 52px}
+.ft{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:56px;margin-bottom:44px}
+.fb-logo{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.fb-logo img{width:40px;height:40px;border-radius:50%;border:1.5px solid rgba(240,192,64,.4)}
+.fb-logo strong{font-family:var(--font-d);font-size:.92rem;letter-spacing:2.5px;color:var(--white)}
+.fb p{font-size:.8rem;line-height:1.85;color:rgba(255,255,255,.45);max-width:230px}
+.fcol h4{font-family:var(--font-d);font-size:.95rem;letter-spacing:2px;color:var(--gold);margin-bottom:18px}
+.fcol ul{list-style:none;display:flex;flex-direction:column;gap:10px}
+.fcol ul a{font-size:.78rem;color:rgba(255,255,255,.45);text-decoration:none;letter-spacing:.5px;transition:color .2s}
+.fcol ul a:hover{color:var(--gold)}
+.fbot{border-top:1px solid rgba(255,255,255,.06);padding-top:22px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+.fcopy{font-size:.7rem;color:rgba(255,255,255,.28);letter-spacing:.5px}
+.fcreator{font-size:.7rem;color:rgba(255,255,255,.22);letter-spacing:.5px}
+.fcreator a{color:rgba(240,192,64,.45);text-decoration:none;transition:color .2s}
+.fcreator a:hover{color:var(--gold)}
+
+/* CREATOR PAGE */
+#creator{display:none;position:fixed;inset:0;background:var(--navy-deep);z-index:2000;overflow-y:auto;align-items:center;justify-content:center;padding:80px 48px}
+#creator.open{display:flex}
+.cr-in{max-width:680px;margin:0 auto;text-align:center}
+.cr-back{position:fixed;top:26px;left:38px;font-size:.72rem;letter-spacing:2px;color:var(--grey);text-transform:uppercase;cursor:pointer;display:flex;align-items:center;gap:8px;background:none;border:none;transition:color .2s}
+.cr-back:hover{color:var(--gold)}
+.cr-av{width:100px;height:100px;border-radius:50%;background:linear-gradient(135deg,var(--blue-acc),var(--navy-mid));border:2px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:2.8rem;margin:0 auto 26px}
+.cr-name{font-family:var(--font-d);font-size:4rem;letter-spacing:2px;color:var(--white);margin-bottom:6px}
+.cr-title{font-size:.78rem;letter-spacing:4px;color:var(--gold);text-transform:uppercase;margin-bottom:34px}
+.cr-bio{font-family:var(--font-s);font-size:1.08rem;font-style:italic;font-weight:300;color:rgba(255,255,255,.7);line-height:1.92}
+.cr-div{width:56px;height:1px;background:var(--gold);margin:34px auto}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .about-g{grid-template-columns:1fr;gap:40px}
+  .inst-grid{grid-template-columns:1fr 1fr}
+  .ic:first-child{grid-row:span 1;aspect-ratio:3/2}
+  .teams-g{grid-template-columns:1fr 1fr}
+  .news-lay{grid-template-columns:1fr}
+  .contact-g{grid-template-columns:1fr;gap:40px}
+  .ft{grid-template-columns:1fr 1fr;gap:34px}
+  .stats-in{grid-template-columns:1fr 1fr}
+  .stat:nth-child(2){border-right:none}
+}
+@media(max-width:768px){
+  nav{padding:16px 24px}
+  nav.sticky{padding:12px 24px}
+  .nav-links{display:none}
+  .burger{display:flex}
+  section{padding:80px 0}
+  .si{padding:0 24px}
+  .inst-grid{grid-template-columns:1fr}
+  .ic:first-child{aspect-ratio:3/2}
+  .teams-g{grid-template-columns:1fr}
+  .f-row{grid-template-columns:1fr}
+  .ft{grid-template-columns:1fr}
+  .stats-in{grid-template-columns:1fr 1fr;padding:0 24px}
+  .hero-btns{flex-direction:column;align-items:center}
+  .inst-hdr{flex-direction:column;align-items:flex-start;gap:16px}
+  .inst-hdr .ss{text-align:left}
+  .pq-line{padding:0 24px}
+}
+@media(max-width:480px){
+  .af-grid{grid-template-columns:1fr}
+  .cd{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<div class="noise"></div>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="ld-wrap">
+    <img src="logo.jpg" alt="Tennis Club Miramas" class="hero-logo"
+    <div class="ld-txt">TC MIRAMAS</div>
+    <div class="ld-bar"><div class="ld-bar-fill"></div></div>
+  </div>
+</div>
+
+<!-- CREATOR PAGE -->
+<div id="creator">
+  <button class="cr-back" onclick="closeCreator()">← Retour</button>
+  <div class="cr-in">
+    <div class="cr-av">👨‍💻</div>
+    <div class="cr-name">MAXIME GONTHIER</div>
+    <div class="cr-title">Développeur Web · Designer Digital</div>
+    <div class="cr-div"></div>
+    <p class="cr-bio">
+      Passionné par la création d'expériences web immersives et mémorables, je conçois des sites vitrine haut de gamme qui capturent l'âme des clubs et des marques. Ce site a été entièrement imaginé, designé et développé sur mesure pour le Tennis Club de Miramas — avec l'ambition d'offrir une vitrine digitale à la hauteur de l'excellence et de la passion de ce club provençal.
+    </p>
+    <div class="cr-div"></div>
+    <p style="font-size:.75rem;letter-spacing:2.5px;color:var(--grey);text-transform:uppercase">Design · Développement · Expérience Premium</p>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">
+    <img src="logo.jpg" alt="TC Miramas" onerror="this.style.display='none'">
+    <div class="nav-logo-txt">
+      <b>Tennis Club</b>
+      <small>Miramas</small>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">Le Club</a></li>
+    <li><a href="#inst">Installations</a></li>
+    <li><a href="#equipes">Équipes</a></li>
+    <li><a href="#actu">Actualités</a></li>
+    <li><a href="#contact" class="btn-nav">Nous rejoindre</a></li>
+  </ul>
+  <div class="burger" id="burg" onclick="toggleMob()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobMenu">
+  <button class="mob-close" onclick="toggleMob()">✕</button>
+  <a href="#about" onclick="toggleMob()">Le Club</a>
+  <a href="#inst" onclick="toggleMob()">Installations</a>
+  <a href="#equipes" onclick="toggleMob()">Équipes</a>
+  <a href="#actu" onclick="toggleMob()">Actualités</a>
+  <a href="#contact" onclick="toggleMob()">Contact</a>
+</div>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="court-bg">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+      <rect x="180" y="90" width="1080" height="720" fill="none" stroke="white" stroke-width="3"/>
+      <line x1="720" y1="90" x2="720" y2="810" stroke="white" stroke-width="2.5"/>
+      <rect x="360" y="90" width="720" height="720" fill="none" stroke="white" stroke-width="2"/>
+      <line x1="180" y1="450" x2="1260" y2="450" stroke="white" stroke-width="3"/>
+      <line x1="180" y1="270" x2="1260" y2="270" stroke="white" stroke-width="1.5"/>
+      <line x1="180" y1="630" x2="1260" y2="630" stroke="white" stroke-width="1.5"/>
+      <circle cx="720" cy="450" r="64" fill="none" stroke="white" stroke-width="2"/>
+      <line x1="720" y1="386" x2="720" y2="514" stroke="white" stroke-width="2"/>
+    </svg>
+  </div>
+  <div id="balls"></div>
+  <div class="hero-cnt">
+    <img src="logo.jpg" alt="Tennis Club Miramas" class="hero-logo" onerror="this.style.background='radial-gradient(circle,#1e3a7a,#071022)';this.alt='🐺'">
+    <div class="hero-badge">Depuis 1980 &nbsp;·&nbsp; Miramas &nbsp;·&nbsp; Bouches-du-Rhône</div>
+    <div class="hero-eye">Bienvenue au</div>
+    <h1 class="hero-h1">Tennis Club<em>Miramas</em></h1>
+    <p class="hero-sub">Excellence, passion et esprit sportif au cœur de la Provence.<br>Rejoignez une communauté de passionnés.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-p">Nous rejoindre <span>→</span></a>
+      <a href="#about" class="btn-o">Découvrir le club</a>
+    </div>
+  </div>
+  <div class="hero-scroll" onclick="scrollTo('about')">
+    <span>Défiler</span>
+    <div class="scroll-ln"></div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stats-in">
+    <div class="stat reveal"><div class="stat-n" data-t="8">0</div><div class="stat-l">Courts de tennis</div></div>
+    <div class="stat reveal d1"><div class="stat-n" data-t="450">0</div><div class="stat-l">Membres actifs</div></div>
+    <div class="stat reveal d2"><div class="stat-n" data-t="25">0</div><div class="stat-l">Ans d'histoire</div></div>
+    <div class="stat reveal d3"><div class="stat-n" data-t="8">0</div><div class="stat-l">Équipes compétition</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="si">
+    <div class="about-g">
+      <div class="reveal">
+        <div class="court-vis">
+          <svg viewBox="0 0 400 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="15" y="15" width="370" height="270" rx="2" stroke="rgba(240,192,64,0.4)" stroke-width="2"/>
+            <rect x="65" y="15" width="270" height="270" stroke="rgba(240,192,64,0.22)" stroke-width="1.5"/>
+            <line x1="200" y1="15" x2="200" y2="285" stroke="rgba(240,192,64,0.4)" stroke-width="2"/>
+            <line x1="15" y1="150" x2="385" y2="150" stroke="rgba(240,192,64,0.55)" stroke-width="2.5"/>
+            <line x1="15" y1="85" x2="385" y2="85" stroke="rgba(240,192,64,0.18)" stroke-width="1"/>
+            <line x1="15" y1="215" x2="385" y2="215" stroke="rgba(240,192,64,0.18)" stroke-width="1"/>
+            <circle cx="200" cy="150" r="22" stroke="rgba(240,192,64,0.42)" stroke-width="1.5" fill="none"/>
+            <text x="200" y="108" text-anchor="middle" fill="rgba(240,192,64,0.55)" font-size="32" font-family="serif" img src="logo.jpg" alt="Tennis Club Miramas" class="hero-logo"</text>
+            <circle cx="100" cy="150" r="10" fill="rgba(240,192,64,0.25)"/>
+            <circle cx="300" cy="150" r="10" fill="rgba(240,192,64,0.25)"/>
+          </svg>
+          <div class="ab-badge">
+            <b>TC</b>
+            <small>Miramas</small>
+          </div>
+        </div>
+      </div>
+      <div class="about-txt reveal d2">
+        <div class="stag">À propos</div>
+        <h2 class="sh">Un club<br>au cœur de<br>Miramas</h2>
+        <p>Le Tennis Club de Miramas est bien plus qu'un simple club sportif. C'est un lieu de vie, de partage et de dépassement de soi, ancré dans la communauté miramasséenne depuis de nombreuses années.</p>
+        <p>Idéalement situé près de Marseille, notre club accueille des joueurs de tous niveaux dans un cadre moderne et convivial, avec des installations de qualité et un encadrement professionnel certifié FFTennis.</p>
+        <div class="af-grid">
+          <div class="af reveal d1"><div class="af-ico">🏆</div><div><b>Compétitions</b><span>Tournois régionaux & nationaux</span></div></div>
+          <div class="af reveal d2"><div class="af-ico">🎓</div><div><b>École de tennis</b><span>Cours pour tous âges</span></div></div>
+          <div class="af reveal d3"><div class="af-ico">👥</div><div><b>Convivialité</b><span>Esprit club & partage</span></div></div>
+          <div class="af reveal d4"><div class="af-ico">📍</div><div><b>Localisation</b><span>Miramas, Bouches-du-Rhône</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSTALLATIONS -->
+<section id="inst">
+  <div class="si">
+    <div class="inst-hdr">
+      <div>
+        <div class="stag reveal">Nos terrains</div>
+        <h2 class="sh reveal d1">Installations<br>Premium</h2>
+      </div>
+      <p class="ss reveal d2">Des surfaces homologuées FFT, entretenues avec le plus grand soin pour votre performance et votre plaisir.</p>
+    </div>
+    <div class="inst-grid">
+      <div class="ic reveal">
+        <div class="ic-bg">
+          <svg style="position:absolute;inset:0;width:100%;height:100%;opacity:.2" viewBox="0 0 300 400" fill="none">
+            <rect x="20" y="20" width="260" height="360" stroke="rgba(240,192,64,1)" stroke-width="2"/>
+            <rect x="60" y="20" width="180" height="360" stroke="rgba(240,192,64,.6)" stroke-width="1.5"/>
+            <line x1="150" y1="20" x2="150" y2="380" stroke="rgba(240,192,64,.8)" stroke-width="2"/>
+            <line x1="20" y1="200" x2="280" y2="200" stroke="rgba(240,192,64,1)" stroke-width="2.5"/>
+            <line x1="20" y1="110" x2="280" y2="110" stroke="rgba(240,192,64,.5)" stroke-width="1"/>
+            <line x1="20" y1="290" x2="280" y2="290" stroke="rgba(240,192,64,.5)" stroke-width="1"/>
+            <circle cx="150" cy="200" r="24" stroke="rgba(240,192,64,.8)" stroke-width="1.5" fill="none"/>
+          </svg>
+          <span style="position:relative;z-index:1;font-size:5rem">🎾</span>
+        </div>
+        <div class="ic-overlay"></div>
+        <div class="ic-body">
+          <div class="ic-tag">Court Centrale</div>
+          <div class="ic-name">Court 1<br>Prestige</div>
+          <div class="ic-desc">Notre terrain principal en terre battue, homologué FFT. Tribune intégrée pour les tournois officiels et rencontres de haut niveau.</div>
+        </div>
+      </div>
+      <div class="ic reveal d1">
+        <div class="ic-bg"><span>🌅</span></div>
+        <div class="ic-overlay"></div>
+        <div class="ic-body">
+          <div class="ic-tag">Extérieur</div>
+          <div class="ic-name">Courts Ext.</div>
+          <div class="ic-desc">8 terrains plein air, terre battue et béton poreux. Réservation en ligne.</div>
+        </div>
+      </div>
+      <div class="ic reveal d2">
+        <div class="ic-bg"><span>🏗️</span></div>
+        <div class="ic-overlay"></div>
+        <div class="ic-body">
+          <div class="ic-tag">Couvert</div>
+          <div class="ic-name">Courts Indoor</div>
+          <div class="ic-desc">3 courts couverts pour jouer toute l'année. Éclairage LED professionnel.</div>
+        </div>
+      </div>
+      <div class="ic reveal d3">
+        <div class="ic-bg"><span>🥂</span></div>
+        <div class="ic-overlay"></div>
+        <div class="ic-body">
+          <div class="ic-tag">Club House</div>
+          <div class="ic-name">Club House</div>
+          <div class="ic-desc">Bar, vestiaires modernes et salle de réunion pour les membres et événements.</div>
+        </div>
+      </div>
+      <div class="ic reveal d4">
+        <div class="ic-bg"><span>💪</span></div>
+        <div class="ic-overlay"></div>
+        <div class="ic-body">
+          <div class="ic-tag">Préparation</div>
+          <div class="ic-name">Salle Fitness</div>
+          <div class="ic-desc">Espace musculation et préparation physique dédié aux joueurs du club.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARALLAX QUOTE -->
+<div class="pq" id="pqSection">
+  <div class="pq-bg" id="pqBg"></div>
+  <div class="pq-mark">"</div>
+  <p class="pq-line reveal">Le tennis n'est pas qu'un sport — c'est une école de <em>caractère</em>, de <em>discipline</em> et de <em>dépassement de soi</em>.</p>
+  <div class="pq-auth reveal d1">Tennis Club de Miramas</div>
+</div>
+
+<!-- EQUIPES -->
+<section id="equipes">
+  <div class="si">
+    <div class="stag reveal">Nos équipes</div>
+    <h2 class="sh reveal d1">Les Loups<br>de Miramas</h2>
+    <p class="ss reveal d2">De l'initiation à la compétition de haut niveau, le TC Miramas accompagne chaque joueur dans sa progression.</p>
+    <div class="teams-g">
+      <div class="tc reveal">
+        <div class="tc-hdr"><div class="tc-ico">🐣</div><div><div class="tc-name">Mini Tennis</div><div class="tc-age">4 – 7 ans</div></div></div>
+        <div class="tc-body"><p>Découverte du tennis par le jeu et le plaisir. Ateliers ludiques animés par nos enseignants diplômés pour les plus petits joueurs.</p><div class="tc-stats"><div><div class="ts-n">30+</div><div class="ts-l">Enfants</div></div><div><div class="ts-n">2</div><div class="ts-l">Moniteurs</div></div></div></div>
+        <div class="tc-foot"><span>Cours le samedi matin</span><span class="arr">→</span></div>
+      </div>
+      <div class="tc reveal d1">
+        <div class="tc-hdr"><div class="tc-ico">🌟</div><div><div class="tc-name">École Tennis</div><div class="tc-age">8 – 17 ans</div></div></div>
+        <div class="tc-body"><p>Programme progressif par niveaux pour les jeunes. Développement technique, tactique et mental encadré par des professionnels FFT.</p><div class="tc-stats"><div><div class="ts-n">80+</div><div class="ts-l">Jeunes</div></div><div><div class="ts-n">4</div><div class="ts-l">Groupes</div></div></div></div>
+        <div class="tc-foot"><span>Mer · Sam · Dim</span><span class="arr">→</span></div>
+      </div>
+      <div class="tc reveal d2">
+        <div class="tc-hdr"><div class="tc-ico">🏆</div><div><div class="tc-name">Compétition</div><div class="tc-age">Jeunes élites</div></div></div>
+        <div class="tc-body"><p>Équipes engagées dans les championnats régionaux. Entraînements intensifs pour les jeunes compétiteurs les plus prometteurs.</p><div class="tc-stats"><div><div class="ts-n">15</div><div class="ts-l">Athlètes</div></div><div><div class="ts-n">3</div><div class="ts-l">Équipes</div></div></div></div>
+        <div class="tc-foot"><span>5 séances / semaine</span><span class="arr">→</span></div>
+      </div>
+      <div class="tc reveal d1">
+        <div class="tc-hdr"><div class="tc-ico">😊</div><div><div class="tc-name">Adultes Loisirs</div><div class="tc-age">18 ans +</div></div></div>
+        <div class="tc-body"><p>Cours collectifs et stages adultes pour jouer dans la convivialité. Tous niveaux acceptés, de débutant à confirmé.</p><div class="tc-stats"><div><div class="ts-n">120+</div><div class="ts-l">Adultes</div></div><div><div class="ts-n">6</div><div class="ts-l">Créneaux</div></div></div></div>
+        <div class="tc-foot"><span>Tous les jours</span><span class="arr">→</span></div>
+      </div>
+      <div class="tc reveal d2">
+        <div class="tc-hdr"><div class="tc-ico">⚔️</div><div><div class="tc-name">Interclubs</div><div class="tc-age">Compétition adultes</div></div></div>
+        <div class="tc-body"><p>Nos équipes adultes participent aux championnats par équipes de la Ligue Provence avec esprit et ambition.</p><div class="tc-stats"><div><div class="ts-n">40</div><div class="ts-l">Joueurs</div></div><div><div class="ts-n">5</div><div class="ts-l">Équipes</div></div></div></div>
+        <div class="tc-foot"><span>Ligue Provence</span><span class="arr">→</span></div>
+      </div>
+      <div class="tc reveal d3">
+        <div class="tc-hdr"><div class="tc-ico">🌳</div><div><div class="tc-name">Vétérans</div><div class="tc-age">35 ans +</div></div></div>
+        <div class="tc-body"><p>Groupe seniors dynamique avec tournois internes, challenges et sorties conviviales. L'expérience au service du plaisir.</p><div class="tc-stats"><div><div class="ts-n">60+</div><div class="ts-l">Membres</div></div><div><div class="ts-n">2</div><div class="ts-l">Tournois/an</div></div></div></div>
+        <div class="tc-foot"><span>Mer & Ven</span><span class="arr">→</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTUALITES -->
+<section id="actu">
+  <div class="si">
+    <div class="stag reveal">Vie du club</div>
+    <h2 class="sh reveal d1">Actualités</h2>
+    <div class="news-lay">
+      <div class="news-main reveal">
+        <div class="nm-img"><span style="position:relative;z-index:1;font-size:5rem">🏅</span></div>
+        <div class="nm-body">
+          <div class="n-cat">Compétition · Printemps 2025</div>
+          <div class="nm-title">Le TC Miramas remporte le Championnat Régional par Équipes</div>
+          <div class="nm-ex">Une saison exceptionnelle pour nos équipes adultes qui ont su se distinguer avec brio tout au long des rencontres. Bravo à tous les joueurs et joueuses engagés dans cette belle aventure collective !</div>
+          <div class="n-meta">15 mars 2025 · Par la Direction du Club</div>
+        </div>
+      </div>
+      <div class="news-side">
+        <div class="ns reveal d1"><div class="ns-img">🌱</div><div class="ns-body"><div class="ns-title">Ouverture des inscriptions saison 2025–2026</div><div class="ns-date">1er juin 2025</div></div></div>
+        <div class="ns reveal d2"><div class="ns-img">🎉</div><div class="ns-body"><div class="ns-title">Tournoi Interne de Printemps — Inscrivez-vous !</div><div class="ns-date">20 avril 2025</div></div></div>
+        <div class="ns reveal d3"><div class="ns-img">⚡</div><div class="ns-body"><div class="ns-title">Nouveaux courts couverts : travaux terminés</div><div class="ns-date">10 mars 2025</div></div></div>
+        <div class="ns reveal d4"><div class="ns-img">🤝</div><div class="ns-body"><div class="ns-title">Journée portes ouvertes — Venez nous découvrir</div><div class="ns-date">5 février 2025</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="si">
+    <div class="stag reveal">Nous rejoindre</div>
+    <h2 class="sh reveal d1">Contact</h2>
+    <div class="contact-g">
+      <div class="ci reveal">
+        <h3>On vous attend<br>sur les courts</h3>
+        <p>Que vous souhaitiez vous inscrire, réserver un court ou simplement obtenir des renseignements, notre équipe est à votre disposition et sera ravie de vous accueillir.</p>
+        <div class="cd">
+          <div class="cdit"><div class="cdit-ico">📍</div><div><b>Adresse</b><span>Miramas, Bouches-du-Rhône, 13140</span></div></div>
+          <div class="cdit"><div class="cdit-ico">📞</div><div><b>Téléphone</b><span>+33 (0)4 XX XX XX XX</span></div></div>
+          <div class="cdit"><div class="cdit-ico">✉️</div><div><b>Email</b><span>contact@tc-miramas.fr</span></div></div>
+          <div class="cdit"><div class="cdit-ico">🕐</div><div><b>Horaires</b><span>Lun–Ven : 9h–21h · Sam–Dim : 8h–20h</span></div></div>
+        </div>
+      </div>
+      <div class="reveal d2">
+        <form class="cf" onsubmit="handleForm(event)">
+          <div class="f-row">
+            <div class="fg"><label>Prénom</label><input type="text" placeholder="Votre prénom" required></div>
+            <div class="fg"><label>Nom</label><input type="text" placeholder="Votre nom" required></div>
+          </div>
+          <div class="fg"><label>Email</label><input type="email" placeholder="votre@email.com" required></div>
+          <div class="fg">
+            <label>Objet</label>
+            <select>
+              <option value="">Sélectionnez un objet</option>
+              <option>Inscription au club</option>
+              <option>Réservation de court</option>
+              <option>Cours particuliers</option>
+              <option>Renseignements tarifs</option>
+              <option>Autre demande</option>
+            </select>
+          </div>
+          <div class="fg"><label>Message</label><textarea placeholder="Votre message..."></textarea></div>
+          <button type="submit" class="f-submit">Envoyer le message →</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-b">
+  <div class="map-in">
+    <div class="map-ico">📍</div>
+    <div class="map-txt">MIRAMAS · BOUCHES-DU-RHÔNE</div>
+    <a href="https://www.google.com/maps/place/TENNIS+CLUB+MIRAMAS/@43.5954819,4.9991671,16z/data=!3m1!4b1!4m6!3m5!1s0x12b603c7b1229e4f:0x16ddaf8d53355ed5!8m2!3d43.595478!4d5.001742!16s%2Fg%2F11fsmbcjl1?entry=ttu&g_ep=EgoyMDI2MDMyMy4xIKXMDSoASAFQAw%3D%3D" target="_blank">Ouvrir dans Google Maps</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fi">
+    <div class="ft">
+      <div class="fb">
+        <div class="fb-logo">
+          <img src="logo.jpg" alt="TC Miramas" onerror="this.style.display='none'">
+          <strong>TC MIRAMAS</strong>
+        </div>
+        <p>Club de tennis passionné au cœur de la Provence, à deux pas de Marseille. Excellence, convivialité et sport pour tous, depuis 1980.</p>
+      </div>
+      <div class="fcol">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#about">Le Club</a></li>
+          <li><a href="#inst">Installations</a></li>
+          <li><a href="#equipes">Équipes</a></li>
+          <li><a href="#actu">Actualités</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Le Club</h4>
+        <ul>
+          <li><a href="#">Inscription</a></li>
+          <li><a href="#">Tarifs</a></li>
+          <li><a href="#">Calendrier</a></li>
+          <li><a href="#">Règlement</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Suivez-nous</h4>
+        <ul>
+          <li><a href="#">Facebook</a></li>
+          <li><a href="#">Instagram</a></li>
+          <li><a href="#">FFTennis</a></li>
+          <li><a href="#" onclick="openCreator();return false;">Créateur du site</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="fbot">
+      <div class="fcopy">© 2025 Tennis Club de Miramas · Tous droits réservés</div>
+      <div class="fcreator">Created by <a href="#" onclick="openCreator();return false;">Maxime Gonthier</a></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* LOADER */
+window.addEventListener('load',()=>{setTimeout(()=>{document.getElementById('loader').classList.add('gone')},1900)});
+
+/* BALLS */
+const bc=document.getElementById('balls');
+for(let i=0;i<9;i++){
+  const b=document.createElement('div');b.className='ball';
+  const s=10+Math.random()*14;
+  b.style.cssText=`left:${Math.random()*100}%;width:${s}px;height:${s}px;animation:fb ${8+Math.random()*12}s linear ${Math.random()*10}s infinite`;
+  bc.appendChild(b);
+}
+
+/* NAVBAR */
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('sticky',scrollY>60);
+  parallax();
+});
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.classList.add('vis');
+      const n=e.target.querySelector('[data-t]');
+      if(n&&!n.dataset.done){n.dataset.done=1;counter(n)}
+    }
+  });
+},{threshold:.14});
+document.querySelectorAll('.reveal,.stat').forEach(el=>obs.observe(el));
+
+/* COUNTER */
+function counter(el){
+  const t=+el.dataset.t,dur=1600,s=performance.now();
+  (function step(now){
+    const p=Math.min((now-s)/dur,1),e=1-Math.pow(1-p,3);
+    el.textContent=Math.floor(e*t);
+    p<1?requestAnimationFrame(step):el.textContent=t+(t>=100?'+':'');
+  })(s);
+}
+
+/* PARALLAX */
+function parallax(){
+  const el=document.getElementById('pqBg');if(!el)return;
+  const r=document.getElementById('pqSection').getBoundingClientRect();
+  el.style.transform=`translateY(${(innerHeight/2-r.top-r.height/2)*.2}px)`;
+}
+
+/* MOBILE */
+function toggleMob(){document.getElementById('mobMenu').classList.toggle('open')}
+
+/* CREATOR */
+function openCreator(){document.getElementById('creator').classList.add('open');window.scrollTo(0,0)}
+function closeCreator(){document.getElementById('creator').classList.remove('open')}
+
+/* FORM */
+function handleForm(e){
+  e.preventDefault();const b=e.target.querySelector('.f-submit'),o=b.textContent;
+  b.textContent='✓ Message envoyé !';b.style.background='#27ae60';
+  setTimeout(()=>{b.textContent=o;b.style.background='';e.target.reset()},3000);
+}
+
+/* SCROLL TO */
+function scrollTo(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth',block:'start'})}
+
+/* ANCHOR LINKS */
+document.querySelectorAll('a[href^="#"]').forEach(a=>{
+  a.addEventListener('click',e=>{
+    const h=a.getAttribute('href');if(h==='#')return;
+    const t=document.querySelector(h);if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+</script>
+</body>
+</html>
